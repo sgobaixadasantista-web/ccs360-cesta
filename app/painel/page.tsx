@@ -1,9 +1,11 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
 import {createClient,type SupabaseClient,type Session} from '@supabase/supabase-js';
+import PainelLink from './painel-link';
 type Card={beneficiario_id:string;nome:string;re:string;empresa:string|null;trecho:string|null;quantidade:number;foto_path:string;entregue_em:string};
 type Photo={url:string;expires:number};
-export default function Painel(){
+export default function Painel(){const [token,setToken]=useState<string|null>(null),[loaded,setLoaded]=useState(false);useEffect(()=>{const read=()=>{setToken(new URLSearchParams(window.location.hash.slice(1)).get('acesso'));setLoaded(true)};read();window.addEventListener('hashchange',read);return()=>window.removeEventListener('hashchange',read)},[]);if(!loaded)return <main><section>Carregando…</section></main>;return token?<PainelLink token={token}/>:<PainelAutenticado/>}
+function PainelAutenticado(){
 const [db,setDb]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[authorized,setAuthorized]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[cards,setCards]=useState<Card[]>([]),[photos,setPhotos]=useState<Record<string,Photo>>({}),[total,setTotal]=useState(0),[selected,setSelected]=useState<Card|null>(null),[busy,setBusy]=useState(false);
 const cache=useRef<Record<string,Photo>>({});
 const [query,setQuery]=useState(''),[results,setResults]=useState<Card[]|null>(null),[searchPhotos,setSearchPhotos]=useState<Record<string,Photo>>({}),[searching,setSearching]=useState(false),[searchMessage,setSearchMessage]=useState('');const searchSeq=useRef(0);
