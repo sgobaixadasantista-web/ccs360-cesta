@@ -19,18 +19,19 @@ return <main className="photo-wall" style={{maxWidth:'none',paddingBottom:24,min
 .photo-wall .wall-header h1{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em}
 .photo-wall .wall-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .photo-wall .wall-count{font-size:clamp(40px,5vw,70px);line-height:1;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.photo-wall .wall-grid{display:grid;grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px}
-.photo-wall .wall-item{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:white;border:1px solid #dce4ec;box-shadow:0 4px 18px #0b29400c;min-width:0}
-.photo-wall .wall-item:first-child{grid-row:span 2;border:2px solid #f58220}
-.photo-wall .wall-photo{position:relative;display:flex;align-items:center;justify-content:center;background:#dfe7ee;min-height:0;aspect-ratio:16/10;overflow:hidden;padding:0;border-radius:0;color:#0b2942}
-.photo-wall .wall-item:first-child .wall-photo{flex:1;aspect-ratio:auto;min-height:360px}
-.photo-wall .wall-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.photo-wall .wall-info{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.photo-wall .wall-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px}
+.photo-wall .wall-item{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:white;border:1px solid #dce4ec;box-shadow:0 4px 18px #0b29400c;min-width:0;width:fit-content;max-width:100%;flex:0 0 auto}
+.photo-wall .wall-item:first-child{border:2px solid #f58220}
+.photo-wall .wall-photo{display:block;width:fit-content;max-width:100%;min-height:0;overflow:hidden;padding:0;border-radius:0;background:#eef2f6;color:#0b2942}
+.photo-wall .wall-photo img{display:block;width:auto;height:auto;max-width:min(100%,300px);max-height:360px;object-fit:contain}
+.photo-wall .wall-item:first-child .wall-photo img{max-width:min(100%,420px);max-height:500px}
+.photo-wall .wall-photo span{display:block;padding:30px}
+.photo-wall .wall-info{padding:14px 16px;display:flex;flex-direction:column;gap:6px;width:0;min-width:100%;box-sizing:border-box}.photo-wall .wall-info .row{flex-wrap:wrap}
 .photo-wall .wall-info strong{font-size:clamp(14px,1.1vw,19px);overflow-wrap:anywhere}
 .photo-wall .wall-tag{font-size:10px;font-weight:800;letter-spacing:.08em;background:#0b2942;color:white;padding:6px 10px;border-radius:5px}
 .photo-wall .wall-item:first-child .wall-tag{background:#f58220;color:#0b2942}
-@media(max-width:900px){.photo-wall .wall-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.photo-wall .wall-item:first-child{grid-column:span 2;grid-row:auto}.photo-wall .wall-item:first-child .wall-photo{aspect-ratio:16/9;min-height:220px}}
-@media(max-width:520px){.photo-wall .wall-grid{grid-template-columns:1fr}.photo-wall .wall-item:first-child{grid-column:auto}.photo-wall .wall-photo,.photo-wall .wall-item:first-child .wall-photo{aspect-ratio:4/5;min-height:0}.photo-wall .wall-header{align-items:flex-start}}
+@media(max-width:900px){.photo-wall .wall-grid{gap:14px}.photo-wall .wall-item:first-child .wall-photo img{max-width:min(100%,360px);max-height:460px}}
+@media(max-width:520px){.photo-wall .wall-grid{justify-content:center}.photo-wall .wall-item{max-width:100%}.photo-wall .wall-photo img,.photo-wall .wall-item:first-child .wall-photo img{max-width:100%;max-height:460px}.photo-wall .wall-header{align-items:flex-start}}
 `}</style>
 <header className="wall-header"><div><small>CCS360 CESTA / MONITORAMENTO</small><h1>Entregas em acompanhamento</h1><small>Últimas cinco entregas confirmadas</small></div><div style={{display:'flex',gap:12,alignItems:'center',flexWrap:'wrap'}}><a href="/" style={{color:'white',fontSize:14}}>Voltar à PWA</a>{session&&<button onClick={()=>db?.auth.signOut()}>Sair</button>}</div></header>
 <section style={{maxWidth:1920,margin:'auto',padding:'clamp(16px,2.5vw,40px)'}}>{error&&<p role="status" className="notice">{error}</p>}{!ready?<p>Carregando…</p>:!session?<form onSubmit={login} className="card" style={{maxWidth:420,margin:'auto'}}><h2>Acesso ao painel</h2><label htmlFor="email">E-mail</label><input id="email" type="email" required value={email} onChange={e=>setEmail(e.target.value)}/><label htmlFor="password">Senha</label><input id="password" type="password" required value={password} onChange={e=>setPassword(e.target.value)}/><button style={{marginTop:16}} disabled={busy||!db}>Entrar</button></form>:!authorized?<p>Validando autorização…</p>:<>
