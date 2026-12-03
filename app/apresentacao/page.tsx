@@ -4,7 +4,7 @@ import {createClient,type SupabaseClient,type Session} from '@supabase/supabase-
 type Person={beneficiario_id:string;nome:string;entregue:boolean;quantidade:number};
 type Entry={id:string;name:string;date:string;path:string;url:string};
 type Cached={url:string;expires:number};
-function displayName(name:string){return name.trim().split(/\s+/).slice(0,2).join(' ').toLocaleUpperCase('pt-BR')}
+function displayName(name:string){const parts=name.trim().split(/\s+/).filter(Boolean);let end=Math.min(2,parts.length);if(parts.length>2&&/^(de|da|do|das|dos)$/i.test(parts[1]))end=3;return parts.slice(0,end).join(' ').toLocaleUpperCase('pt-BR')}
 export default function Presentation(){
  const [db,setDb]=useState<SupabaseClient|null>(null),[session,setSession]=useState<Session|null>(null),[ready,setReady]=useState(false),[allowed,setAllowed]=useState(false),[loaded,setLoaded]=useState(false);
  const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[entries,setEntries]=useState<Entry[]>([]),[total,setTotal]=useState(0),[query,setQuery]=useState(''),[selected,setSelected]=useState<string|null>(null),[tv,setTv]=useState(false),[page,setPage]=useState(0);
