@@ -23,7 +23,7 @@ export default function Presentation(){
  async function login(e:React.FormEvent){e.preventDefault();if(!db)return;setBusy(true);setError('');try{const r=await db.auth.signInWithPassword({email,password});if(r.error)throw r.error;setPassword('')}catch{setError('Não foi possível entrar.')}finally{setBusy(false)}}
  const filtered=entries.filter(e=>e.name.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(query.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'')));
  const pages=Math.max(1,Math.ceil(filtered.length/4));const visible=tv?filtered.slice((page%pages)*4,(page%pages)*4+4):filtered;const current=entries.find(e=>e.id===selected);
- useEffect(()=>{if(!tv)return;const timer=window.setInterval(()=>setPage(p=>(p+1)%pages),12000);return()=>window.clearInterval(timer)},[tv,pages]);
+ useEffect(()=>{if(!tv)return;const timer=window.setInterval(()=>setPage(p=>(p+1)%pages),30000);return()=>window.clearInterval(timer)},[tv,pages]);
  useEffect(()=>{if(!selected)return;close.current?.focus();const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setSelected(null);trigger.current?.focus()}if(e.key==='Tab'){e.preventDefault();close.current?.focus()}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[selected]);
  useEffect(()=>{const change=()=>{if(!document.fullscreenElement)setTv(false)};document.addEventListener('fullscreenchange',change);return()=>document.removeEventListener('fullscreenchange',change)},[]);
  async function toggleTV(){if(tv){setTv(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});return}setQuery('');setPage(0);setTv(true);await root.current?.requestFullscreen?.().catch(()=>{})}
