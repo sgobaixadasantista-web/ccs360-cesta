@@ -47,7 +47,7 @@ export default function Presentation(){
  .presentation .pres-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:9px 0}
  .presentation .pres-card-head .rumo-word{font-size:clamp(26px,3vw,44px)}
  .presentation .pres-name{font-weight:750;text-align:right;font-size:clamp(13px,1.25vw,19px);overflow-wrap:anywhere}
- .presentation .pres-photo{display:block;width:100%;aspect-ratio:474/551;min-height:0;background:#e5ebee;padding:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% 93%,92% 100%,8% 100%,0 93%);overflow:hidden}
+ .presentation .pres-photo{display:block;width:100%;aspect-ratio:474/551;min-height:0;background:#ffffff;padding:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% 93%,92% 100%,8% 100%,0 93%);overflow:hidden}
  .presentation .pres-photo img{width:100%;height:100%;object-fit:contain;display:block}
  .presentation .pres-photo:focus-visible{outline:4px solid #f58220;outline-offset:-4px}
  .presentation .pres-header button,.presentation .pres-tools button{width:auto;min-height:40px;background:#0b2942;color:white}
